@@ -23,3 +23,15 @@ for (const word of colors) {
 list = jsPsych.randomization.shuffle(list);   // random order
 
 
+// 4. INSTRUCTIONS
+const instructions = {
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: `
+    <h2>Stroop task</h2>
+    <p>A colour word will appear on the screen.</p>
+    <p><b>Press the key of the INK colour, not the word.</b></p>
+    <p>Example: the word RED written in blue ink -> press B.</p>
+    <p>R = red, G = green, B = blue, Y = yellow (shown at the bottom).</p>
+    <p>Press SPACE to start.</p>`,
+  choices: [" "],
+};
