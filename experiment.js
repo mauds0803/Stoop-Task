@@ -59,3 +59,19 @@ list.forEach(function (trial, index) {
     },
   });
 });
+
+// 6. Downloading the CVS
+function download() {
+  const trial = jsPsych.data.get().filter({ task: "stroop" }).values();
+
+  let csv = "trial_number,word,ink_colour,condition,key_pressed,correct,response_time_ms\n";
+  for (const e of trial) {
+    csv += [e.trial_number, e.word, e.ink_colour, e.condition,
+            e.key_pressed, e.correct ? 1 : 0, Math.round(e.rt)].join(",") + "\n";
+  }
+
+  const lien = document.createElement("a");
+  lien.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  lien.download = "stroop_results.csv";
+  lien.click();
+}
