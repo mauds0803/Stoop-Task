@@ -16,7 +16,7 @@ for (const word of colors) {
   for (const ink of colors) {
     const repetitions = (word === ink) ? 6 : 2;
     for (let i = 0; i < repetitions; i++) {
-      liste.push({ word: word, ink: ink });
+      list.push({ word: word, ink: ink });
     }
   }
 }
@@ -35,3 +35,27 @@ const instructions = {
     <p>Press SPACE to start.</p>`,
   choices: [" "],
 };
+
+// 5. LA TIMELINE = la suite des écrans, dans l'ordre
+const timeline = [instructions];
+
+// A try for each element
+list.forEach(function (trial, index) {
+  timeline.push({
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: `<div class="word" style="color:${trial.ink.css}">${trial.word.name.toUpperCase()}</div>`,
+    choices: ["r", "g", "b", "y"],   // only thoses touches matter
+    data: {                          // informations for this trial
+      task: "stroop",
+      trial_number: index + 1,
+      word: trial.word.name,
+      ink_colour: trial.ink.name,
+      condition: (trial.word === trial.ink) ? "congruent" : "incongruent",
+      bonne_touche: trial.ink.touch,
+    },
+    on_finish: function (data) {
+      data.key_pressed = data.response;                 // touch
+      data.correct = (data.response === data.good_touch);
+    },
+  });
+});
