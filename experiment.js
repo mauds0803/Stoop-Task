@@ -2,10 +2,24 @@
 const jsPsych = initJsPsych();
 
 // 2. ADDING THE COLORS
-const couleurs = [
-  { nom: "red",    css: "#e5383b", touche: "r" },
-  { nom: "green",  css: "#2eb872", touche: "g" },
-  { nom: "blue",   css: "#3a86ff", touche: "b" },
-  { nom: "yellow", css: "#f5c518", touche: "y" },
+const colors = [
+  { name: "red",    css: "#e5383b", touch: "r" },
+  { name: "green",  css: "#2eb872", touch: "g" },
+  { name: "blue",   css: "#3a86ff", touch: "b" },
+  { name: "yellow", css: "#f5c518", touch: "y" },
 ];
+
+
+// 3. TRIALS
+let list = [];
+for (const word of colors) {
+  for (const ink of colors) {
+    const repetitions = (word === ink) ? 6 : 2;
+    for (let i = 0; i < repetitions; i++) {
+      liste.push({ word: word, ink: ink });
+    }
+  }
+}
+list = jsPsych.randomization.shuffle(list);   // random order
+
 
