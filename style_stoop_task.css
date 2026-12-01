@@ -1,20 +1,14 @@
+/* Dark background to make the colors more visible */
 body {
-  background-color: #000000;
+  background: #222;
+  color: #eee;
+  font-family: Arial, sans-serif;
 }
 
-h1 {
-  color: whitesmoke;
-  text-align: center;
-}
-
-h4 {
-  color: whitesmoke;
-  text-align: center;
-}
-
-p {
-  color: whitesmoke;
-  text-align: center;
+/* Words displayed on screen*/
+.word {
+  font-size: 90px;
+  font-weight: bold;
 }
 
 
