@@ -1,3 +1,8 @@
+h1 {
+  text-align: center;
+}
+
+
 /* Dark background to make the colors more visible */
 body {
   background: #222;

@@ -75,3 +75,16 @@ function download() {
   lien.download = "stroop_results.csv";
   lien.click();
 }
+
+// 7. Final screen
+timeline.push({
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: `<h2>Finished</h2><button id="button">Download results (CSV)</button>`,
+  choices: "NO_KEYS",
+  on_load: function () {
+    document.getElementById("button").addEventListener("click", download);
+  },
+});
+
+// 8. Launch
+jsPsych.run(timeline);
